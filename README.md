@@ -266,8 +266,46 @@ When a salesperson resigns:
 | File | Description |
 |---|---|
 | [RevI-Test.xlsx](RevI-Test.xlsx) | Raw sales data: 81 months × 16 salespeople |
+| [RevI-Test.csv](RevI-Test.csv) | CSV version of the same sample data |
 | [analyze.py](analyze.py) | Full Python analysis script (reproducible, step-by-step) |
+| [recommend_staffing.py](recommend_staffing.py) | Reusable script for any same-format CSV |
 | [README.md](README.md) | This document |
+
+## Part 2: Reusable Python Script for Monthly Use
+
+Use [recommend_staffing.py](recommend_staffing.py) when you upload new monthly CSV data.
+It works for your store and for other shop owners with the same CSV format.
+
+### Required CSV Format
+
+- Must contain columns: `Month`, `Sales`
+- Salesperson columns must be named like: `sale sp1`, `sale sp2`, ...
+- One row per month
+
+Example header:
+
+```csv
+Month,Sales,sale sp1,sale sp2,sale sp3,...
+```
+
+### Run (Monthly)
+
+```bash
+python recommend_staffing.py --input your_monthly_file.csv --resigned-sp sp12
+```
+
+### Optional JSON Output (for dashboards/tools)
+
+```bash
+python recommend_staffing.py --input your_monthly_file.csv --resigned-sp sp12 --json-out result.json
+```
+
+### What the Script Gives You
+
+- A primary recommendation: replace vs do not replace
+- 6-month GM comparison across scenarios
+- Break-even new-hire sales threshold
+- Machine-readable JSON output (optional)
 
 ## How to Reproduce
 
@@ -275,8 +313,11 @@ When a salesperson resigns:
 # Install dependencies
 pip install pandas openpyxl numpy
 
-# Run analysis
+# Run one-off deep analysis (current dataset)
 python analyze.py
+
+# Run reusable monthly recommendation (CSV)
+python recommend_staffing.py --input RevI-Test.csv --resigned-sp sp12 --json-out output_sp12.json
 ```
 
 ---

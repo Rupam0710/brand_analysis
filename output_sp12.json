@@ -1,0 +1,156 @@
+{
+  "inputs": {
+    "csv": "RevI-Test.csv",
+    "resigned_sp": "sp12",
+    "salary": 3.0,
+    "gross_margin_rate": 0.5,
+    "commission_rate": 0.05,
+    "net_rate": 0.45,
+    "horizon_months": 6,
+    "look_back_months": 12,
+    "ramp_months": 2,
+    "ramp_fraction": 0.5
+  },
+  "data_summary": {
+    "months": 81,
+    "latest_month": 81,
+    "salespeople_tracked": 16,
+    "current_staff_count": 7,
+    "current_staff": [
+      "sp8",
+      "sp10",
+      "sp12",
+      "sp13",
+      "sp14",
+      "sp15",
+      "sp16"
+    ],
+    "avg_store_sales_recent": 106.41364598999998
+  },
+  "resigned_person": {
+    "name": "sp12",
+    "recent_avg_sales": 19.501948056666667,
+    "recent_share_pct": 18.326548136974203,
+    "net_monthly_contribution": 5.7758766255000005
+  },
+  "empirical": {
+    "headcount_sales_table": {
+      "3": {
+        "mean": 23.0971,
+        "count": 1,
+        "std": NaN
+      },
+      "5": {
+        "mean": 41.5929,
+        "count": 1,
+        "std": NaN
+      },
+      "7": {
+        "mean": 104.5868,
+        "count": 70,
+        "std": 25.0671
+      },
+      "8": {
+        "mean": 110.0029,
+        "count": 9,
+        "std": 29.0639
+      }
+    },
+    "marginal_sales_near_current": 5.416013071650809,
+    "breakeven_incremental_sales": 6.666666666666666,
+    "estimated_sales_with_one_less_staff": 100.99763291834917
+  },
+  "scenarios": {
+    "A_replace_avg_hire": {
+      "sales": [
+        106.21149221636111,
+        86.70954415969445,
+        93.37950909505557,
+        93.37950909505557,
+        93.37950909505557,
+        93.37950909505557
+      ],
+      "gm": [
+        23.795171497362503,
+        18.0192948718625,
+        21.020779092775008,
+        21.020779092775008,
+        21.020779092775008,
+        21.020779092775008
+      ],
+      "headcount": [
+        8,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "gm_total": 125.89758274032503
+    },
+    "B_no_replace": {
+      "sales": [
+        99.541527281,
+        100.99763291834917,
+        100.99763291834917,
+        100.99763291834917,
+        100.99763291834917,
+        100.99763291834917
+      ],
+      "gm": [
+        23.79368727645,
+        27.448934813257125,
+        27.448934813257125,
+        27.448934813257125,
+        27.448934813257125,
+        27.448934813257125
+      ],
+      "headcount": [
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "gm_total": 161.03836134273564
+    },
+    "C_replace_top_hire": {
+      "sales": [
+        109.29250130933333,
+        89.79055325266667,
+        99.541527281,
+        99.541527281,
+        99.541527281,
+        99.541527281
+      ],
+      "gm": [
+        25.181625589200003,
+        19.4057489637,
+        23.79368727645,
+        23.79368727645,
+        23.79368727645,
+        23.79368727645
+      ],
+      "headcount": [
+        8,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "gm_total": 139.7621236587
+    }
+  },
+  "comparison": {
+    "replace_avg_minus_no_replace": -35.140778602410606,
+    "replace_top_minus_no_replace": -21.276237684035635,
+    "break_even_new_hire_sales": 27.6247203606825
+  },
+  "recommendation": {
+    "primary": "Do NOT replace sp12 with an average new hire.",
+    "secondary": "Even a top-hire scenario is weaker than no-replace in this model.",
+    "best_scenario": "B_no_replace"
+  }
+}
